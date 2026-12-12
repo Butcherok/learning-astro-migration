@@ -1,0 +1,12 @@
+---
+import { nav } from '../data/site';
+const { current } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="topbar"><div class="container">Open Mon-Sat 9:00-18:00 &nbsp;|&nbsp; 12 Mill Street, Demo City &nbsp;|&nbsp; (555) 010-0199</div></div>
+<nav class="navbar navbar-default" aria-label="Main"><div class="container">
+  <div class="navbar-header"><a class="navbar-brand" href={base + '/'}>NORTHSIDE BIKE WORKSHOP</a></div>
+  <ul class="nav navbar-nav navbar-right">
+    {nav.map((n) => <li class={current === n.href ? 'active' : ''}><a href={base + n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a></li>)}
+  </ul>
+</div></nav>

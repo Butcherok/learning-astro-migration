@@ -1,0 +1,116 @@
+{
+ "mobile": {
+  "index.html": {
+   "perf": 73,
+   "a11y": 68,
+   "bp": 96,
+   "seo": 82,
+   "lcp": 33907.43865,
+   "cls": 0,
+   "tbt": 0,
+   "bytes": 11433598,
+   "reqs": 10
+  },
+  "services.html": {
+   "perf": 73,
+   "a11y": 65,
+   "bp": 96,
+   "seo": 82,
+   "lcp": 34053.6788,
+   "cls": 0,
+   "tbt": 0,
+   "bytes": 10002340,
+   "reqs": 9
+  },
+  "pricing.html": {
+   "perf": 97,
+   "a11y": 79,
+   "bp": 96,
+   "seo": 90,
+   "lcp": 2102.649,
+   "cls": 0,
+   "tbt": 0,
+   "bytes": 214994,
+   "reqs": 6
+  },
+  "about.html": {
+   "perf": 75,
+   "a11y": 68,
+   "bp": 96,
+   "seo": 82,
+   "lcp": 6605.5599999999995,
+   "cls": 0,
+   "tbt": 0,
+   "bytes": 1126344,
+   "reqs": 7
+  },
+  "contact.html": {
+   "perf": 97,
+   "a11y": 72,
+   "bp": 96,
+   "seo": 90,
+   "lcp": 2103.1242,
+   "cls": 0,
+   "tbt": 0,
+   "bytes": 215050,
+   "reqs": 6
+  }
+ },
+ "desktop": {
+  "index.html": {
+   "perf": 76,
+   "a11y": 68,
+   "bp": 96,
+   "seo": 82,
+   "lcp": 5767.421700000001,
+   "cls": 0,
+   "tbt": 0,
+   "bytes": 11433598,
+   "reqs": 10
+  },
+  "services.html": {
+   "perf": 76,
+   "a11y": 65,
+   "bp": 96,
+   "seo": 82,
+   "lcp": 5782.2309000000005,
+   "cls": 0,
+   "tbt": 0,
+   "bytes": 10002340,
+   "reqs": 9
+  },
+  "pricing.html": {
+   "perf": 100,
+   "a11y": 79,
+   "bp": 96,
+   "seo": 90,
+   "lcp": 445.9819,
+   "cls": 0,
+   "tbt": 0,
+   "bytes": 214994,
+   "reqs": 6
+  },
+  "about.html": {
+   "perf": 97,
+   "a11y": 68,
+   "bp": 96,
+   "seo": 82,
+   "lcp": 1208.0632,
+   "cls": 0,
+   "tbt": 0,
+   "bytes": 1126344,
+   "reqs": 7
+  },
+  "contact.html": {
+   "perf": 100,
+   "a11y": 72,
+   "bp": 96,
+   "seo": 90,
+   "lcp": 444.7798,
+   "cls": 0,
+   "tbt": 0,
+   "bytes": 215050,
+   "reqs": 6
+  }
+ }
+}

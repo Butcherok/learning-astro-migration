@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import { services } from '../data/site';
+import tune from '../assets/service-tune.png';
+import repair from '../assets/service-repair.png';
+import ebike from '../assets/service-ebike.png';
+const imgs = { tune, repair, ebike };
+const { level = 3 } = Astro.props;
+const H = `h${level}`;
+---
+<div class="row">
+  {services.map((s) => (
+    <div class="col-md-4 card-s">
+      <Image src={imgs[s.key]} alt={s.alt} widths={[360, 720]} sizes="(min-width: 992px) 360px, 100vw" format="webp" loading="lazy" />
+      <H>{s.title}</H><p>{s.text}</p>
+    </div>
+  ))}
+</div>

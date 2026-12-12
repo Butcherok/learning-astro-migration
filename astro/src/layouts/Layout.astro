@@ -1,0 +1,23 @@
+---
+import 'bootstrap/dist/css/bootstrap.min.css';
+import '../styles/style.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const { title, description, current } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/favicon.svg'} />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header current={current} />
+  <main id="main"><slot /></main>
+  <Footer />
+</body>
+</html>

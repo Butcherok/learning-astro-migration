@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Learning project: migrating a small static site to Astro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px;color:#1b1f24}h1{margin-bottom:4px}
+.badge{display:inline-block;background:#fff4d6;border:1px solid #e0b84a;padding:4px 10px;border-radius:6px;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:12px 0 24px;font-size:15px}th,td{border:1px solid #d0d7de;padding:6px 10px;text-align:left}th{background:#f3f5f7}
+td:nth-child(n+2){white-space:nowrap}.good{color:#116329;font-weight:600}code{background:#f3f5f7;padding:1px 5px;border-radius:4px}a{color:#0b5cad}
+.cards{display:flex;gap:12px;flex-wrap:wrap}.card{flex:1;min-width:200px;border:1px solid #d0d7de;border-radius:8px;padding:12px}.card b{font-size:26px;display:block}</style></head><body>
+<h1>Static site → Astro: before / after</h1>
+<p><span class="badge">Learning project, not client work.</span> The demo site is a fictional bike workshop written by me (with Claude's help) to practise a migration; it is not a real business.</p>
+<p>Goal: take a typical old-style multi-page site (hand-copied header/footer on every page, jQuery, Bootstrap 3, unoptimised images) and move it to Astro with the same look, then measure what changed.</p>
+<div class="cards"><div class="card">Mobile Lighthouse performance (avg of 5 pages)<b>83 → 99</b></div>
+<div class="card">Page weight (avg per page)<b>4.4 MB → 161 KB</b></div>
+<div class="card">Accessibility<b>70 → 100</b></div></div>
+<h2>Live demos</h2><p><a href="before/index.html">Before: plain HTML + jQuery</a> · <a href="after/">After: Astro build</a> · <a href="https://github.com/Butcherok/learning-astro-migration">Source on GitHub</a></p>
+<h2>Results (Lighthouse 13.8, median of 3 runs per page)</h2>
+<table><thead><tr><th></th><th>Mobile before</th><th>Mobile after</th><th>Desktop before</th><th>Desktop after</th></tr></thead><tbody><tr><td>Performance</td><td>83</td><td>99</td><td>90</td><td>100</td></tr><tr><td>Accessibility</td><td>70</td><td>100</td><td>70</td><td>100</td></tr><tr><td>Best Practices</td><td>96</td><td>100</td><td>96</td><td>100</td></tr><tr><td>SEO</td><td>85</td><td>100</td><td>85</td><td>100</td></tr><tr><td>LCP, s (lab)</td><td>15.8</td><td>1.6</td><td>2.7</td><td>0.4</td></tr><tr><td>Page weight (avg of 5 pages)</td><td>4.4 MB</td><td>161 KB</td><td>4.4 MB</td><td>162 KB</td></tr><tr><td>Requests (avg)</td><td>7.6</td><td>4.6</td><td>7.6</td><td>4.6</td></tr></tbody></table>
+<h3>Per page, mobile (performance, accessibility, SEO, weight, LCP)</h3>
+<table><thead><tr><th>Page</th><th>Perf</th><th>A11y</th><th>SEO</th><th>Weight</th><th>LCP</th></tr></thead><tbody><tr><td>Home</td><td>73 → 99</td><td>68 → 100</td><td>82 → 100</td><td>10.9 MB → 243 KB</td><td>33.9 → 2.0 s</td></tr><tr><td>Services</td><td>73 → 99</td><td>65 → 100</td><td>82 → 100</td><td>9.5 MB → 182 KB</td><td>34.1 → 1.8 s</td></tr><tr><td>Pricing</td><td>97 → 100</td><td>79 → 100</td><td>90 → 100</td><td>210 KB → 118 KB</td><td>2.1 → 1.4 s</td></tr><tr><td>About</td><td>75 → 99</td><td>68 → 100</td><td>82 → 100</td><td>1.1 MB → 144 KB</td><td>6.6 → 1.6 s</td></tr><tr><td>Contact</td><td>97 → 100</td><td>72 → 100</td><td>90 → 100</td><td>210 KB → 119 KB</td><td>2.1 → 1.4 s</td></tr></tbody></table>
+<h2>What I changed</h2>
+<h3>The migration itself</h3><ul>
+<li>One <code>Layout</code>, <code>Header</code>, <code>Footer</code> and <code>ServiceCards</code> component instead of the same markup pasted into 5 HTML files. A menu or footer change is now one edit.</li>
+<li>Images go through <code>astro:assets</code>: resized, converted to WebP, with width/height set, the hero image eager with high priority, the rest lazy. The biggest source images were 3.1 MB PNG files; the largest image served now is about 350 KB (hero at 1920 px).</li>
+<li>jQuery (88 KB) removed: the quotes slider and form check are about 30 lines of TypeScript.</li>
+<li>Pages are generated as static HTML at build time; no JavaScript framework is shipped to the browser.</li></ul>
+<h3>Extras fixed during the move (not caused by Astro itself)</h3><ul>
+<li>Missing <code>lang</code>, page descriptions, image alt texts, form labels, a <code>&lt;main&gt;</code> landmark and a skip link.</li>
+<li>Low-contrast menu links and button colour, heading order on the Services page, a favicon (the missing one logged a console error).</li></ul>
+<p>These extras explain most of the Accessibility, SEO and Best Practices gain. I list them so the comparison is not read as "Astro alone gives 100".</p>
+<h2>Method and limits</h2><ul>
+<li>Lighthouse 13.8 with headless Chromium on a cloud machine, both sites served locally with <code>http-server</code> (no CDN, no compression, no HTTP caching). Mobile = default simulated throttling; desktop = Lighthouse desktop preset. 3 runs per page, the median run (by performance score) is kept. Script: <code>scripts/measure.mjs</code>, raw data: <code>results/</code>.</li>
+<li>Lab data on a fictional site, not field data. A real host with gzip/Brotli and a CDN would shrink the "before" weight and LCP, so absolute numbers on a real client site will differ.</li>
+<li>The demo was built with deliberately heavy images (like many old sites). The size of the gain depends on the starting point; a site that already has small images will gain less. I do not promise these numbers for a client.</li>
+<li>Bootstrap 3 CSS (117 KB) was kept on purpose to keep the look identical; removing it is possible but it is a redesign task, not a migration.</li>
+<li>Not covered: a CMS, forms with a backend, WordPress or other databases, SEO redirects from old URLs (planned as a separate checklist item in a real project), cross-browser testing.</li></ul>
+<h2>Run it</h2><pre>cd astro && npm install && npm run build   # or npm run dev
+node scripts/measure.mjs http://localhost:4102 out.json   # needs lighthouse + chrome-launcher</pre>
+</body></html>

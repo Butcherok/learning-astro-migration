@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import hero from '../assets/hero.jpg';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="Northside Bike Workshop" description="Friendly bike repairs, tune-ups and e-bike service in Demo City. Fictional demo business." current="/">
+  <div class="hero">
+    <Image class="hero-img" src={hero} alt="" widths={[640, 1280, 1920]} sizes="100vw" format="webp" loading="eager" fetchpriority="high" />
+    <div class="container"><h1>Your bike, running like new</h1><p class="lead">Friendly repairs and tune-ups in the heart of the city.</p><a href={base + '/contact'} class="btn btn-main btn-lg">Book a service</a></div>
+  </div>
+  <div class="container"><h2>What we do</h2><ServiceCards />
+    <div id="slider"><div class="slide">"Fixed my gears in one day, great price." - Anna</div><div class="slide">"Honest advice, no upselling." - Mark</div><div class="slide">"They saved my old commuter bike." - Olga</div></div>
+  </div>
+  <script>import '../scripts/slider';</script>
+</Layout>

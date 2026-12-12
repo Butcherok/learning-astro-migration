@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import shop from '../assets/about-shop.jpg';
+---
+<Layout title="About - Northside Bike Workshop" description="A team of four mechanics who ride to work every day." current="/about">
+  <div class="container"><h1>About us</h1><div class="row">
+    <div class="col-md-6"><Image src={shop} alt="Illustration of the workshop" widths={[480, 960]} sizes="(min-width: 992px) 480px, 100vw" format="webp" style="width:100%;height:auto" /></div>
+    <div class="col-md-6"><p>Northside Bike Workshop started in 2014 in a small garage. Today we are a team of four mechanics who ride to work every day.</p><p>We believe a repair should be fast, fair and explained in plain words. Old parts go back to you on request.</p></div>
+  </div></div>
+</Layout>

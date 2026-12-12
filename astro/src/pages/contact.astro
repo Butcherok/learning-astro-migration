@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Contact - Northside Bike Workshop" description="Book a service or ask a question. 12 Mill Street, Demo City." current="/contact">
+  <div class="container"><h1>Contact</h1><div class="row">
+    <div class="col-md-6"><form id="contact-form" novalidate>
+      <div class="form-group"><label for="f-name">Name</label><input id="f-name" class="form-control" required autocomplete="name" /></div>
+      <div class="form-group"><label for="f-email">Email</label><input id="f-email" type="email" class="form-control" required autocomplete="email" /></div>
+      <div class="form-group"><label for="f-msg">Message</label><textarea id="f-msg" class="form-control" rows="4" required></textarea></div>
+      <button class="btn btn-main">Send</button></form></div>
+    <div class="col-md-6"><p>12 Mill Street, Demo City<br />(555) 010-0199<br />Mon-Sat 9:00-18:00</p></div>
+  </div></div>
+  <script>import '../scripts/form';</script>
+</Layout>
